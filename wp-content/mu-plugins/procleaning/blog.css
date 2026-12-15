@@ -274,6 +274,12 @@
 }
 .pc-related-btn:hover { background-color: #134a31; }
 
+/* ---------- text pages (Privacy Policy, Terms) ---------- */
+.pc-text-page .pc-post-hero { padding: 64px 0 72px; } /* no cover image overlapping the hero */
+.pc-text-page .pc-post-content > p:first-child { font-size: inherit; line-height: inherit; color: inherit; }
+.pc-page-updated { margin: 18px 0 0; font-size: 14px; color: var(--pc-c-muted); }
+.pc-legal-nav { grid-template-columns: 1fr; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1024px) {
 	.pc-post-title { font-size: 40px; }
@@ -285,6 +291,7 @@
 @media (max-width: 767px) {
 	.pc-post-wrap { padding: 0 20px; }
 	.pc-post-hero { padding: 36px 0 96px; }
+	.pc-text-page .pc-post-hero { padding: 40px 0 48px; }
 	.pc-breadcrumb { margin-bottom: 20px; }
 	.pc-breadcrumb [aria-current] { max-width: 160px; }
 	.pc-post-title { font-size: 30px; }
