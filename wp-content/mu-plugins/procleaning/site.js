@@ -81,11 +81,12 @@
 	function onScroll() {
 		if (header) header.classList.toggle('is-scrolled', window.pageYOffset > 4);
 		if (!sections.length) return;
-		// Off the Home page (e.g. a blog post) none of the sections exist: mark "Blog" on posts.
+		// Off the Home page (e.g. a blog post) none of the sections exist: mark "Blog" on posts and "Service" on services.
 		if (!sections.some(function (s) { return s.el; })) {
-			var onPost = document.body.classList.contains('single-post');
+			var body = document.body.classList;
+			var here = body.contains('single-post') ? 'pc-nav-blog' : body.contains('single-pc_service') ? 'pc-nav-services' : '';
 			sections.forEach(function (s) {
-				s.item.classList.toggle('is-active', onPost && s.item.id === 'pc-nav-blog');
+				s.item.classList.toggle('is-active', s.item.id === here);
 			});
 			return;
 		}
