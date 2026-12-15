@@ -1,0 +1,226 @@
+/* ProCleaning: states and form controls that Elementor's atomic styles can't express
+ * (open menu, active nav item, slider tracks, real form inputs). Layout lives in Elementor. */
+
+:root {
+	--pc-c-primary: #195E3F;
+	--pc-c-accent: #3BB465;
+	--pc-c-text: #16241C;
+	--pc-c-muted: #5B6862;
+	--pc-c-input: #E6EFE8;
+	--pc-header-top: var(--wp-admin--admin-bar--height, 0px);
+}
+
+/* ---------- icons ---------- */
+/* Elementor's e-svg renders the <svg> inline, so it sits on the text baseline of a 24px line box
+ * and drops ~4px below the centre of its wrapper. Block display centres it exactly. */
+.e-svg-base > svg { display: block; }
+
+/* ---------- header ---------- */
+/* The header template is printed inside .pc-site-header by the mu-plugin; that wrapper is what sticks
+ * (Elementor's own template box is only as tall as the header, so sticky inside it does nothing). */
+.pc-site-header {
+	position: sticky;
+	top: var(--pc-header-top);
+	z-index: 100;
+}
+#pc-header {
+	position: relative;
+	z-index: 100;
+	transition: box-shadow .2s ease;
+}
+/* Land section anchors below the sticky header. */
+.e-con[id] { scroll-margin-top: 84px; }
+#pc-header.is-scrolled {
+	box-shadow: 0 8px 24px rgba(22, 36, 28, .08) !important;
+}
+@media (max-width: 600px) {
+	/* The admin bar stops being fixed on narrow screens. */
+	.pc-site-header { --pc-header-top: 0px; }
+}
+
+#pc-menu-toggle,
+#pc-menu-toggle:hover,
+#pc-menu-toggle:focus { cursor: pointer; border: 0 !important; background-color: #F3F8F4 !important; color: inherit; }
+#pc-menu-toggle:focus-visible { outline: 2px solid var(--pc-c-accent); outline-offset: 2px; }
+#pc-menu-toggle > * { transition: transform .2s ease, opacity .2s ease; }
+.is-open #pc-menu-toggle > :nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.is-open #pc-menu-toggle > :nth-child(2) { opacity: 0; }
+.is-open #pc-menu-toggle > :nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+[id^="pc-nav-"].is-active,
+[id^="pc-nav-"].is-active a { color: var(--pc-c-accent) !important; font-weight: 600 !important; }
+
+@media (max-width: 1024px) {
+	/* Anchor the dropdown to the full-width header, not to the padded inner row
+	 * (Elementor gives every flexbox position: relative). */
+	#pc-header > .e-con { position: static !important; }
+	#pc-header.is-open #pc-nav {
+		display: flex !important;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		width: 100% !important;
+		box-sizing: border-box;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		/* Same side padding as the header, so the links line up with the logo. */
+		padding: 6px 24px 20px !important;
+		background: #fff;
+		border-top: 1px solid #EEF2EF;
+		box-shadow: 0 18px 30px rgba(22, 36, 28, .10);
+	}
+	#pc-header.is-open [id^="pc-nav-"] {
+		padding: 14px 2px;
+		font-size: 15px !important;
+		box-shadow: inset 0 -1px 0 #EEF2EF;
+	}
+	#pc-header.is-open [id^="pc-nav-"] a { display: block; }
+}
+@media (max-width: 767px) {
+	#pc-header.is-open #pc-nav { padding: 6px 20px 20px !important; }
+}
+
+/* ---------- sliders ---------- */
+:is(#pc-services-track, #pc-testimonials-track) {
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+:is(#pc-services-track, #pc-testimonials-track)::-webkit-scrollbar { display: none; }
+:is(#pc-services-track, #pc-testimonials-track) > * { scroll-snap-align: start; }
+:is(#pc-services-track, #pc-testimonials-track):focus-visible { outline: 2px solid var(--pc-c-accent); outline-offset: 4px; }
+
+/* Room for card shadows that overflow:auto would clip. */
+#pc-services-track { padding: 6px 6px 28px; margin: -6px -6px -28px; scroll-padding: 6px; }
+#pc-services-track > * { flex: 0 0 calc((100% - 60px) / 3) !important; }
+@media (max-width: 1024px) {
+	#pc-services-track > * { flex-basis: calc((100% - 24px) / 2) !important; }
+}
+@media (max-width: 767px) {
+	#pc-services-track > * { flex-basis: 86% !important; }
+}
+
+#pc-testimonials-track { padding: 12px 12px 44px 2px; margin: -12px -12px -44px -2px; }
+#pc-testimonials-track > * { flex: 0 0 100% !important; }
+
+[id^="pc-"][id$="-prev"], [id^="pc-"][id$="-next"] { cursor: pointer; transition: opacity .2s ease, transform .2s ease; user-select: none; }
+[id^="pc-"][id$="-prev"]:hover, [id^="pc-"][id$="-next"]:hover { transform: translateY(-1px); }
+[id^="pc-"][id$="-prev"]:focus-visible, [id^="pc-"][id$="-next"]:focus-visible { outline: 2px solid var(--pc-c-accent); outline-offset: 3px; }
+[id^="pc-"][id$="-prev"].is-disabled, [id^="pc-"][id$="-next"].is-disabled { opacity: .35; pointer-events: none; }
+.is-static [id^="pc-"][id$="-prev"], .is-static [id^="pc-"][id$="-next"] { display: none !important; }
+
+/* ---------- pricing tabs (Elementor e-tabs) ---------- */
+#pc-price-tabs [role="tab"] { cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+#pc-price-tabs [role="tab"][aria-selected="true"] { background-color: var(--pc-c-primary) !important; }
+#pc-price-tabs [role="tab"][aria-selected="true"] * { color: #fff !important; }
+
+/* ---------- forms ---------- */
+.pc-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+.pc-form { display: flex; flex-direction: column; gap: 16px; font-family: "Figtree", sans-serif; margin: 0; }
+.pc-form label { display: block; font-size: 12px; font-weight: 600; color: var(--pc-c-text); margin-bottom: 8px; }
+.pc-form input[type="text"],
+.pc-form input[type="email"],
+.pc-form textarea {
+	width: 100%;
+	box-sizing: border-box;
+	font: 13px/1.5 "Figtree", sans-serif;
+	color: var(--pc-c-text);
+	background-color: var(--pc-c-input);
+	border: 1px solid transparent;
+	border-radius: 6px;
+	padding: 12px 14px;
+	margin: 0;
+	transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.pc-form textarea { min-height: 110px; resize: vertical; }
+.pc-form ::placeholder { color: #8A968F; opacity: 1; }
+.pc-form input:focus,
+.pc-form textarea:focus { outline: none; background-color: #fff; border-color: var(--pc-c-accent); box-shadow: 0 0 0 3px rgba(59, 180, 101, .18); }
+.pc-form [aria-invalid] { border-color: #D64545 !important; }
+
+.pc-form-note { margin: 0; font-size: 11px; line-height: 1.5; color: var(--pc-c-muted); }
+
+.pc-form .pc-form-submit {
+	font: 600 14px/1 "Figtree", sans-serif;
+	color: #fff;
+	background-color: var(--pc-c-primary);
+	border: 0;
+	border-radius: 6px;
+	padding: 15px 24px;
+	cursor: pointer;
+	transition: background-color .2s ease, transform .2s ease;
+}
+.pc-form .pc-form-submit:hover { background-color: #134a31; }
+.pc-form .pc-form-submit:active { transform: translateY(1px); }
+.pc-form .pc-form-submit:disabled { opacity: .7; cursor: wait; }
+.pc-form .pc-form-submit:focus-visible { outline: 2px solid var(--pc-c-accent); outline-offset: 2px; }
+
+.pc-form-status { margin: 0; font-size: 13px; line-height: 1.5; }
+.pc-form-status:empty { display: none; }
+.pc-form-status.is-success { color: #1E7A47; }
+.pc-form-status.is-error { color: #C03A3A; }
+
+/* Newsletter (dark footer) */
+.pc-form--newsletter { gap: 10px; }
+.pc-form--newsletter label { color: #fff; font-size: 11px; margin: 4px 0 0; }
+.pc-form-row { display: flex; gap: 8px; }
+.pc-form--newsletter input[type="email"] { flex: 1 1 auto; min-width: 0; color: #fff; background-color: #1E3528; border-color: #33503F; padding: 11px 14px; font-size: 12px; }
+.pc-form--newsletter input[type="email"]:focus { background-color: #1E3528; }
+.pc-form--newsletter ::placeholder { color: #8DA396; }
+.pc-form.pc-form--newsletter .pc-form-submit { flex: 0 0 auto; background-color: var(--pc-c-accent); padding: 11px 20px; font-size: 13px; }
+.pc-form.pc-form--newsletter .pc-form-submit:hover { background-color: #2FA057; }
+.pc-form--newsletter .pc-form-status.is-success { color: #7FD8A0; }
+.pc-form--newsletter .pc-form-status.is-error { color: #FF9C9C; }
+
+@media (max-width: 360px) {
+	.pc-form-row { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#pc-header, [id^="pc-"][id$="-prev"], [id^="pc-"][id$="-next"], .pc-form * { transition: none !important; }
+}
+
+/* ---------- motion: page transitions, scroll reveal, hover ---------- */
+@media (prefers-reduced-motion: no-preference) {
+	/* Cross-page fade (Chrome/Edge/Safari 18+); the header keeps its place instead of fading. */
+	@view-transition { navigation: auto; }
+	::view-transition-old(root) { animation: pc-fade-out .18s ease both; }
+	::view-transition-new(root) { animation: pc-fade-in .35s ease both; }
+	#pc-header { view-transition-name: pc-header; }
+
+	/* Browsers without view transitions get a plain fade-in on load. */
+	@supports not (view-transition-name: none) {
+		body { animation: pc-fade-in .4s ease both; }
+	}
+
+	/* Scroll reveal: site.js adds .pc-reveal only to blocks below the fold, then .is-visible. */
+	.pc-reveal {
+		opacity: 0;
+		transform: translateY(28px);
+		transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+		transition-delay: var(--pc-delay, 0s);
+	}
+	.pc-reveal.is-visible { opacity: 1; transform: none; }
+
+	/* Hover */
+	a, button { transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+	.pc-btn, .pc-btn-outline, .pc-btn-pill {
+		transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
+	}
+	.pc-btn:hover, .pc-btn-pill:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(25, 94, 63, .22); }
+	.pc-btn-outline:hover { transform: translateY(-2px); }
+	.pc-card { transition: transform .3s ease, box-shadow .3s ease; }
+	.pc-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(22, 36, 28, .10); }
+	.pc-related-card { transition: transform .3s ease, box-shadow .3s ease; }
+	.pc-related-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(22, 36, 28, .10); }
+}
+
+@keyframes pc-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pc-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Hero photo: the team stands on the right of the wide original; keep all three in frame. */
+#home .e-image-base { object-position: 80% center; }
