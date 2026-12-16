@@ -224,3 +224,54 @@
 
 /* Hero photo: the team stands on the right of the wide original; keep all three in frame. */
 #home .e-image-base { object-position: 80% center; }
+
+/* ---------- WhatsApp: floating button and footer button ---------- */
+.pc-chat {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 90; /* below the header and its open menu */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	background-color: #25D366;
+	color: #fff;
+	box-shadow: 0 10px 28px rgba(22, 36, 28, .28);
+	text-decoration: none;
+}
+.pc-chat:hover, .pc-chat:focus { background-color: #1EB857; color: #fff; }
+.pc-chat:focus-visible { outline: 3px solid var(--pc-c-primary); outline-offset: 3px; }
+.pc-chat-label {
+	position: absolute;
+	right: calc(100% + 12px);
+	padding: 10px 14px;
+	border-radius: 8px;
+	background-color: var(--pc-c-text);
+	font: 600 13px/1 "Figtree", sans-serif;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .2s ease;
+}
+.pc-chat:focus-visible .pc-chat-label { opacity: 1; }
+@media (hover: hover) { .pc-chat:hover .pc-chat-label { opacity: 1; } }
+@media (max-width: 767px) { .pc-chat { right: 16px; bottom: 16px; width: 54px; height: 54px; } }
+@media print { .pc-chat { display: none; } }
+
+.pc-footer-chat {
+	display: inline-flex;
+	align-items: center;
+	align-self: flex-start;
+	gap: 10px;
+	margin-top: 6px;
+	padding: 13px 20px;
+	border-radius: 6px;
+	background-color: var(--pc-c-accent);
+	color: #fff;
+	font: 600 14px/1 "Figtree", sans-serif;
+	text-decoration: none;
+}
+.pc-footer-chat:hover, .pc-footer-chat:focus { background-color: #2FA057; color: #fff; }
