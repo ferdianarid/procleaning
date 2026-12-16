@@ -313,4 +313,16 @@
 				});
 		});
 	});
+
+	/* ---------- question lists ---------- */
+	// Opening a question closes the one before it (shared name on <details>, set by the mu-plugin).
+	// When that one sits higher up, keep the clicked question where it was on screen.
+	document.querySelectorAll('details[name] > summary').forEach(function (summary) {
+		summary.addEventListener('click', function () {
+			var top = summary.getBoundingClientRect().top;
+			requestAnimationFrame(function () {
+				window.scrollBy({ top: summary.getBoundingClientRect().top - top, behavior: 'instant' });
+			});
+		});
+	});
 })();
