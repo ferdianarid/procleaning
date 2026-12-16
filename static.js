@@ -6,7 +6,7 @@
 	// Runs before site.js. Invalid input still goes to site.js, which shows the field errors.
 	document.addEventListener('submit', function (e) {
 		var form = e.target;
-		if (!form.matches('form[data-pc-form]')) return;
+		if (!form.matches('form[data-pc-form]:not([data-pc-whatsapp])')) return;
 		e.preventDefault();
 		if (!form.checkValidity()) return;
 		e.stopPropagation();

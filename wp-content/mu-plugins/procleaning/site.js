@@ -237,7 +237,12 @@
 		});
 	});
 
-	/* ---------- AJAX forms ---------- */
+	/* ---------- contact page: mention the service or plan the visitor came from (?for=…) ---------- */
+	var topic = new URLSearchParams(location.search).get('for');
+	var messageBox = document.getElementById('pc-contact-message');
+	if (topic && messageBox && !messageBox.value) messageBox.value = "I'd like to book: " + topic.slice(0, 80) + '.\n';
+
+	/* ---------- AJAX forms (the WhatsApp version only opens the chat) ---------- */
 	Array.prototype.forEach.call(document.querySelectorAll('form[data-pc-form]'), function (form) {
 		var status = form.querySelector('.pc-form-status');
 		var button = form.querySelector('[type="submit"]');
@@ -270,6 +275,18 @@
 				return;
 			}
 			markFields({});
+			if (form.hasAttribute('data-pc-whatsapp')) {
+				var text = 'Hi ProCleaning, my name is ' + form.elements.name.value.trim() + '.\n\n' + form.elements.text.value.trim();
+				var url = form.action + '?text=' + encodeURIComponent(text);
+				var chat = window.open(url, '_blank');
+				if (!chat) { // pop-up blocked
+					location.href = url;
+					return;
+				}
+				chat.opener = null;
+				show('WhatsApp is open in a new tab. Press send there to finish.', true);
+				return;
+			}
 			if (button) {
 				button.disabled = true;
 				button.textContent = (window.pcSite && pcSite.sending) || 'Sending…';
