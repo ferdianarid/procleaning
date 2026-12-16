@@ -73,14 +73,21 @@
 		return { item: item, el: document.getElementById(item.id.slice('pc-nav-'.length)) };
 	});
 
+	var PAGE_NAV = { // body class => nav item
+		'single-post': 'pc-nav-blog', 'pc-listing-blog': 'pc-nav-blog',
+		'single-pc_service': 'pc-nav-services', 'pc-listing-services': 'pc-nav-services',
+		'pc-about-page': 'pc-nav-about', 'pc-contact-page': 'pc-nav-contact'
+	};
+
 	function onScroll() {
 		if (header) header.classList.toggle('is-scrolled', window.pageYOffset > 4);
 		if (!sections.length) return;
-		// Off the Home page (e.g. a blog post) none of the sections exist: mark "Blog" on posts and their overview, and "Service" on services and theirs.
+		// Off the Home page none of the sections exist: mark the item the page belongs to.
 		if (!sections.some(function (s) { return s.el; })) {
-			var body = document.body.classList;
-			var here = body.contains('single-post') || body.contains('pc-listing-blog') ? 'pc-nav-blog'
-				: body.contains('single-pc_service') || body.contains('pc-listing-services') ? 'pc-nav-services' : '';
+			var here = '';
+			Object.keys(PAGE_NAV).forEach(function (cls) {
+				if (document.body.classList.contains(cls)) here = PAGE_NAV[cls];
+			});
 			sections.forEach(function (s) {
 				s.item.classList.toggle('is-active', s.item.id === here);
 			});
@@ -168,7 +175,7 @@
 	var REVEAL = [
 		'.pc-eyebrow', '.pc-h2', '.pc-section .pc-body', '.pc-card', '.pc-section img', '[id^="pc-"][id$="-track"]',
 		'.pc-post-cover', '.pc-post-content > *', '.pc-post-share', '.pc-post-cta', '.pc-post-nav',
-		'.pc-related-head', '.pc-related-card'
+		'.pc-related-head', '.pc-related-card', '.pc-contact-list', '.pc-contact-form'
 	].join(',');
 	if (!reduceMotion && 'IntersectionObserver' in window) {
 		var skip = '#pc-header, .pc-site-header, #newsletter, [id^="pc-"][id$="-track"] *';
