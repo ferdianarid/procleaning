@@ -11,10 +11,6 @@
 	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var header = document.getElementById('pc-header');
 
-	function linkOf(el) {
-		return el.matches('a') ? el : el.querySelector('a');
-	}
-
 	/* ---------- mobile menu ---------- */
 	var toggle = document.getElementById('pc-menu-toggle');
 	var nav = document.getElementById('pc-nav');
@@ -72,19 +68,19 @@
 
 	/* ---------- header shadow + active nav item ---------- */
 	var navItems = nav ? Array.prototype.slice.call(nav.querySelectorAll('[id^="pc-nav-"]')) : [];
+	// #pc-nav-blog belongs to the section #blog on Home, also when the link itself opens the /blog/ page.
 	var sections = navItems.map(function (item) {
-		var a = linkOf(item);
-		var id = a && a.hash ? a.hash.slice(1) : '';
-		return { item: item, el: id ? document.getElementById(id) : null };
+		return { item: item, el: document.getElementById(item.id.slice('pc-nav-'.length)) };
 	});
 
 	function onScroll() {
 		if (header) header.classList.toggle('is-scrolled', window.pageYOffset > 4);
 		if (!sections.length) return;
-		// Off the Home page (e.g. a blog post) none of the sections exist: mark "Blog" on posts and "Service" on services.
+		// Off the Home page (e.g. a blog post) none of the sections exist: mark "Blog" on posts and their overview, and "Service" on services and theirs.
 		if (!sections.some(function (s) { return s.el; })) {
 			var body = document.body.classList;
-			var here = body.contains('single-post') ? 'pc-nav-blog' : body.contains('single-pc_service') ? 'pc-nav-services' : '';
+			var here = body.contains('single-post') || body.contains('pc-listing-blog') ? 'pc-nav-blog'
+				: body.contains('single-pc_service') || body.contains('pc-listing-services') ? 'pc-nav-services' : '';
 			sections.forEach(function (s) {
 				s.item.classList.toggle('is-active', s.item.id === here);
 			});
