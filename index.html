@@ -4,7 +4,50 @@
 	<meta charset="UTF-8">
 		<title>ProCleaning &#8211; Cleaning Services for Homes and Businesses</title>
 <meta name='robots' content='max-image-preview:large' />
-<link rel="icon" href="./wp-content/mu-plugins/procleaning/icon.svg" type="image/svg+xml">
+<style id="pc-loader-css">
+.pc-loader{display:none}
+.pc-loading .pc-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff;transition:opacity .25s ease}
+.pc-loading.pc-loaded .pc-loader{opacity:0;pointer-events:none}
+.pc-loader svg{width:64px;height:64px;fill:#3BB465;transform-origin:85% 10%;animation:pc-sweep .9s ease-in-out infinite alternate}
+.pc-loader span{position:relative;width:120px;height:4px;border-radius:4px;background:#E3EFE7;overflow:hidden}
+.pc-loader span::after{content:"";position:absolute;inset:0;width:45%;border-radius:4px;background:#195E3F;animation:pc-floor .9s ease-in-out infinite alternate}
+@keyframes pc-sweep{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
+@keyframes pc-floor{from{transform:translateX(0)}to{transform:translateX(122%)}}
+@media (prefers-reduced-motion:reduce){.pc-loader svg,.pc-loader span::after{animation:none}.pc-loader{transition:none}}
+@media print{.pc-loading .pc-loader{display:none}}
+</style>
+<script id="pc-loader-js">
+(function () {
+	var page = document.documentElement, shown = performance.now(), closed = false;
+	page.classList.add('pc-loading');
+	requestAnimationFrame(function () { shown = performance.now(); });
+	function close() {
+		if (closed) return;
+		closed = true;
+		page.classList.add('pc-loaded');
+		setTimeout(function () { page.classList.remove('pc-loading', 'pc-loaded'); }, 300);
+	}
+	setTimeout(function () {
+		if (document.readyState !== 'loading') close();
+		else document.addEventListener('readystatechange', close);
+	}, 4000);
+	document.addEventListener('DOMContentLoaded', function () {
+		var waits = [].filter.call(document.images, function (img) {
+			var box = img.getBoundingClientRect();
+			return !img.complete && box.width && box.top < innerHeight && box.bottom > 0 && box.left < innerWidth && box.right > 0;
+		}).concat([].filter.call(document.querySelectorAll('link[rel="stylesheet"]'), function (link) {
+			return !link.sheet && matchMedia(link.media || 'all').matches;
+		})).map(function (item) {
+			return new Promise(function (done) { item.addEventListener('load', done); item.addEventListener('error', done); });
+		});
+		if (document.fonts) waits.push(document.fonts.ready);
+		Promise.all(waits).then(function () {
+			setTimeout(close, Math.max(0, 350 - (performance.now() - shown)));
+		});
+	});
+})();
+</script>
+	<link rel="icon" href="./wp-content/mu-plugins/procleaning/icon.svg" type="image/svg+xml">
 <link rel="icon" href="./wp-content/mu-plugins/procleaning/icon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="./wp-content/mu-plugins/procleaning/icon-180.png">
 <link rel="canonical" href="https://ferdianarid.github.io/procleaning/">
@@ -18,6 +61,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /></head>
+<body class="home wp-singular page-template page-template-elementor_canvas page page-id-33 wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-mcp elementor-default elementor-template-canvas elementor-kit-5 elementor-page elementor-page-33">
+	<div class="pc-loader" aria-hidden="true"><svg viewBox="0 0 576 512"><path d="M566.6 54.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192-34.7-34.7c-4.2-4.2-10-6.6-16-6.6-12.5 0-22.6 10.1-22.6 22.6l0 29.1 108.3 108.3 29.1 0c12.5 0 22.6-10.1 22.6-22.6 0-6-2.4-11.8-6.6-16l-34.7-34.7 192-192zM341.1 353.4L222.6 234.9c-42.7-3.7-85.2 11.7-115.8 42.3l-8 8c-22.3 22.3-34.8 52.5-34.8 84 0 6.8 7.1 11.2 13.2 8.2l51.1-25.5c5-2.5 9.5 4.1 5.4 7.9L7.3 473.4C2.7 477.6 0 483.6 0 489.9 0 502.1 9.9 512 22.1 512l173.3 0c38.8 0 75.9-15.4 103.4-42.8 30.6-30.6 45.9-73.1 42.3-115.8z"/></svg><span></span></div>
 <style id="wp-img-auto-sizes-contain-inline-css">
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
@@ -92,9 +138,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					}
 				}
 			</style>
-				<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /></head>
-<body class="home wp-singular page-template page-template-elementor_canvas page page-id-33 wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-mcp elementor-default elementor-template-canvas elementor-kit-5 elementor-page elementor-page-33">
-	<div class="pc-site-header"><style></style>		<div data-elementor-type="container" data-elementor-id="127" class="elementor elementor-127">
+				<div class="pc-site-header"><style></style>		<div data-elementor-type="container" data-elementor-id="127" class="elementor elementor-127">
 				<div class="elementor-element elementor-element-df97a62f e-con e-atomic-element e-div-block-base e-default-div e-e4095f80-6fd2 " data-id="df97a62f" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="df97a62f" id="pc-header">
     <div class="elementor-element elementor-element-4d3288f0 e-con e-atomic-element e-flexbox-base e-default-div e-11a6a6ca-b899 " data-id="4d3288f0" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="4d3288f0">
     <a class="elementor-element elementor-element-6ca021f e-con e-atomic-element e-flexbox-base e-default-a e-cbb5d9bb-a1ee " data-id="6ca021f" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="6ca021f" href="./" target="_self">
@@ -156,7 +200,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		</div>
 		</div>		<div data-elementor-type="wp-page" data-elementor-id="33" class="elementor elementor-33">
 				<div class="elementor-element elementor-element-6cbb76f1 e-con e-atomic-element e-div-block-base e-default-div e-3d799e5c-4689 " data-id="6cbb76f1" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="6cbb76f1" id="home">
-    			<img decoding="async" class="e-image-base e-default-img e-fb30e612-c48d" data-interaction-id="3de86651" id="151" src="./wp-content/uploads/2026/12/hero-team-hd.webp" width="2000" height="813" srcset="" alt="ProCleaning cleaning team in green aprons"/>		<div class="elementor-element elementor-element-955bae8a e-con e-atomic-element e-div-block-base e-default-div e-dc2a0ca2-cddd " data-id="955bae8a" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="955bae8a">
+    			<img fetchpriority="high" decoding="async" class="e-image-base e-default-img e-fb30e612-c48d" data-interaction-id="3de86651" id="151" src="./wp-content/uploads/2026/12/hero-team-hd.webp" width="2000" height="813" srcset="" alt="ProCleaning cleaning team in green aprons"/>		<div class="elementor-element elementor-element-955bae8a e-con e-atomic-element e-div-block-base e-default-div e-dc2a0ca2-cddd " data-id="955bae8a" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="955bae8a">
     
 </div>
 <div class="elementor-element elementor-element-592b80a0 e-con e-atomic-element e-flexbox-base e-default-div e-e912dc12-1c5b " data-id="592b80a0" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="592b80a0">
@@ -193,7 +237,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <div class="elementor-element elementor-element-2f8376d e-con e-atomic-element e-flexbox-base e-default-div e-1c4c6797-c888 " data-id="2f8376d" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="2f8376d" id="pc-slider-services">
     <div class="elementor-element elementor-element-ec812c4d e-con e-atomic-element e-flexbox-base e-default-div e-6c22ec16-34e9 " data-id="ec812c4d" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="ec812c4d" id="pc-services-track">
     <div class="elementor-element elementor-element-1d6b590c e-con e-atomic-element e-flexbox-base e-default-div pc-card e-a3c4e65e-c5a9 " data-id="1d6b590c" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="1d6b590c">
-    			<img decoding="async" class="e-image-base e-default-img e-a9474709-2a01" data-interaction-id="4f705430" id="7" src="./wp-content/uploads/2026/12/service-office.jpg" width="605" height="372" srcset="./wp-content/uploads/2026/12/service-office.jpg 605w, ./wp-content/uploads/2026/12/service-office-300x184.jpg 300w" alt=""/>		<div class="elementor-element elementor-element-a5f3f4cb e-con e-atomic-element e-flexbox-base e-default-div e-ae531c35-68d8 " data-id="a5f3f4cb" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="a5f3f4cb">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-a9474709-2a01" data-interaction-id="4f705430" id="7" src="./wp-content/uploads/2026/12/service-office.jpg" width="605" height="372" srcset="./wp-content/uploads/2026/12/service-office.jpg 605w, ./wp-content/uploads/2026/12/service-office-300x184.jpg 300w" alt=""/>		<div class="elementor-element elementor-element-a5f3f4cb e-con e-atomic-element e-flexbox-base e-default-div e-ae531c35-68d8 " data-id="a5f3f4cb" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="a5f3f4cb">
     			<h3 data-interaction-id="2c7905f2" class="pc-card-title e-b45727a6-48cc e-heading-base e-default-h3"><a href="./services/office-cleaning/" target="_self" class="e-heading-link-base e-default-a">
 		Office Cleaning
 	</a></h3>
@@ -212,7 +256,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 </div>
 <div class="elementor-element elementor-element-761115fa e-con e-atomic-element e-flexbox-base e-default-div pc-card e-61447e8d-ec0f " data-id="761115fa" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="761115fa">
-    			<img decoding="async" class="e-image-base e-default-img e-19c31da8-f787" data-interaction-id="a2beecf2" id="8" src="./wp-content/uploads/2026/12/service-spring.jpg" width="353" height="238" srcset="./wp-content/uploads/2026/12/service-spring.jpg 353w, ./wp-content/uploads/2026/12/service-spring-300x202.jpg 300w" alt=""/>		<div class="elementor-element elementor-element-df63e22e e-con e-atomic-element e-flexbox-base e-default-div e-e8de34b3-7f08 " data-id="df63e22e" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="df63e22e">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-19c31da8-f787" data-interaction-id="a2beecf2" id="8" src="./wp-content/uploads/2026/12/service-spring.jpg" width="353" height="238" srcset="./wp-content/uploads/2026/12/service-spring.jpg 353w, ./wp-content/uploads/2026/12/service-spring-300x202.jpg 300w" alt=""/>		<div class="elementor-element elementor-element-df63e22e e-con e-atomic-element e-flexbox-base e-default-div e-e8de34b3-7f08 " data-id="df63e22e" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="df63e22e">
     			<h3 data-interaction-id="52c2481" class="pc-card-title e-1a6635e-d3f6 e-heading-base e-default-h3"><a href="./services/spring-cleaning/" target="_self" class="e-heading-link-base e-default-a">
 		Spring Cleaning
 	</a></h3>
@@ -231,7 +275,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 </div>
 <div class="elementor-element elementor-element-a4528850 e-con e-atomic-element e-flexbox-base e-default-div pc-card e-79f4d6b6-4f15 " data-id="a4528850" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="a4528850">
-    			<img decoding="async" class="e-image-base e-default-img e-58a50b3b-d47c" data-interaction-id="fc476064" id="9" src="./wp-content/uploads/2026/12/service-house.jpg" width="740" height="493" srcset="./wp-content/uploads/2026/12/service-house.jpg 740w, ./wp-content/uploads/2026/12/service-house-300x200.jpg 300w" alt=""/>		<div class="elementor-element elementor-element-acc1240 e-con e-atomic-element e-flexbox-base e-default-div e-59507c7d-9499 " data-id="acc1240" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="acc1240">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-58a50b3b-d47c" data-interaction-id="fc476064" id="9" src="./wp-content/uploads/2026/12/service-house.jpg" width="740" height="493" srcset="./wp-content/uploads/2026/12/service-house.jpg 740w, ./wp-content/uploads/2026/12/service-house-300x200.jpg 300w" alt=""/>		<div class="elementor-element elementor-element-acc1240 e-con e-atomic-element e-flexbox-base e-default-div e-59507c7d-9499 " data-id="acc1240" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="acc1240">
     			<h3 data-interaction-id="b3afea1e" class="pc-card-title e-890011db-5778 e-heading-base e-default-h3"><a href="./services/house-cleaning/" target="_self" class="e-heading-link-base e-default-a">
 		House Cleaning
 	</a></h3>
@@ -250,7 +294,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 </div>
 <div class="elementor-element elementor-element-4377105e e-con e-atomic-element e-flexbox-base e-default-div pc-card e-f97228f0-2337 " data-id="4377105e" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="4377105e">
-    			<img decoding="async" class="e-image-base e-default-img e-c0ca2ff8-65e4" data-interaction-id="8cc1eeff" id="63" src="./wp-content/uploads/2026/12/service-deep.jpg" width="1200" height="798" srcset="./wp-content/uploads/2026/12/service-deep.jpg 1200w, ./wp-content/uploads/2026/12/service-deep-300x200.jpg 300w, ./wp-content/uploads/2026/12/service-deep-1024x681.jpg 1024w, ./wp-content/uploads/2026/12/service-deep-768x511.jpg 768w" alt=""/>		<div class="elementor-element elementor-element-f610b6e e-con e-atomic-element e-flexbox-base e-default-div e-b9a45026-c4a0 " data-id="f610b6e" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="f610b6e">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-c0ca2ff8-65e4" data-interaction-id="8cc1eeff" id="63" src="./wp-content/uploads/2026/12/service-deep.jpg" width="1200" height="798" srcset="./wp-content/uploads/2026/12/service-deep.jpg 1200w, ./wp-content/uploads/2026/12/service-deep-300x200.jpg 300w, ./wp-content/uploads/2026/12/service-deep-1024x681.jpg 1024w, ./wp-content/uploads/2026/12/service-deep-768x511.jpg 768w" alt=""/>		<div class="elementor-element elementor-element-f610b6e e-con e-atomic-element e-flexbox-base e-default-div e-b9a45026-c4a0 " data-id="f610b6e" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="f610b6e">
     			<h3 data-interaction-id="a70b5c22" class="pc-card-title e-f7359353-eef4 e-heading-base e-default-h3"><a href="./services/deep-cleaning/" target="_self" class="e-heading-link-base e-default-a">
 		Deep Cleaning
 	</a></h3>
@@ -269,7 +313,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 </div>
 <div class="elementor-element elementor-element-7da14ff2 e-con e-atomic-element e-flexbox-base e-default-div pc-card e-581943ac-bba9 " data-id="7da14ff2" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="7da14ff2">
-    			<img decoding="async" class="e-image-base e-default-img e-652a2bb9-e575" data-interaction-id="109ed516" id="64" src="./wp-content/uploads/2026/12/service-apartment.jpg" width="1024" height="683" srcset="./wp-content/uploads/2026/12/service-apartment.jpg 1024w, ./wp-content/uploads/2026/12/service-apartment-300x200.jpg 300w, ./wp-content/uploads/2026/12/service-apartment-768x512.jpg 768w" alt=""/>		<div class="elementor-element elementor-element-6df592f9 e-con e-atomic-element e-flexbox-base e-default-div e-13d5d36e-f6aa " data-id="6df592f9" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="6df592f9">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-652a2bb9-e575" data-interaction-id="109ed516" id="64" src="./wp-content/uploads/2026/12/service-apartment.jpg" width="1024" height="683" srcset="./wp-content/uploads/2026/12/service-apartment.jpg 1024w, ./wp-content/uploads/2026/12/service-apartment-300x200.jpg 300w, ./wp-content/uploads/2026/12/service-apartment-768x512.jpg 768w" alt=""/>		<div class="elementor-element elementor-element-6df592f9 e-con e-atomic-element e-flexbox-base e-default-div e-13d5d36e-f6aa " data-id="6df592f9" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="6df592f9">
     			<h3 data-interaction-id="bed47580" class="pc-card-title e-1294fecc-dc97 e-heading-base e-default-h3"><a href="./services/apartment-cleaning/" target="_self" class="e-heading-link-base e-default-a">
 		Apartment Cleaning
 	</a></h3>
@@ -288,7 +332,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 </div>
 <div class="elementor-element elementor-element-f4a8313 e-con e-atomic-element e-flexbox-base e-default-div pc-card e-e6212879-3d3f " data-id="f4a8313" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="f4a8313">
-    			<img decoding="async" class="e-image-base e-default-img e-b6bc485-5663" data-interaction-id="d2276a0c" id="62" src="./wp-content/uploads/2026/12/service-moveout.jpg" width="900" height="576" srcset="./wp-content/uploads/2026/12/service-moveout.jpg 900w, ./wp-content/uploads/2026/12/service-moveout-300x192.jpg 300w, ./wp-content/uploads/2026/12/service-moveout-768x492.jpg 768w" alt=""/>		<div class="elementor-element elementor-element-c0bb3264 e-con e-atomic-element e-flexbox-base e-default-div e-70e1a742-709a " data-id="c0bb3264" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="c0bb3264">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-b6bc485-5663" data-interaction-id="d2276a0c" id="62" src="./wp-content/uploads/2026/12/service-moveout.jpg" width="900" height="576" srcset="./wp-content/uploads/2026/12/service-moveout.jpg 900w, ./wp-content/uploads/2026/12/service-moveout-300x192.jpg 300w, ./wp-content/uploads/2026/12/service-moveout-768x492.jpg 768w" alt=""/>		<div class="elementor-element elementor-element-c0bb3264 e-con e-atomic-element e-flexbox-base e-default-div e-70e1a742-709a " data-id="c0bb3264" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="c0bb3264">
     			<h3 data-interaction-id="13af3063" class="pc-card-title e-56628272-8a92 e-heading-base e-default-h3"><a href="./services/move-in-move-out/" target="_self" class="e-heading-link-base e-default-a">
 		Move-in / Move-out
 	</a></h3>
@@ -334,7 +378,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		
 </div>
 <div class="elementor-element elementor-element-abe2df0b e-con e-atomic-element e-div-block-base e-default-div e-91dad907-4b68 " data-id="abe2df0b" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="abe2df0b">
-    			<img decoding="async" class="e-image-base e-default-img e-bcd41461-c82e" data-interaction-id="e6280e5a" id="10" src="./wp-content/uploads/2026/12/quality-mopping.jpg" width="450" height="305" srcset="./wp-content/uploads/2026/12/quality-mopping.jpg 450w, ./wp-content/uploads/2026/12/quality-mopping-300x203.jpg 300w" alt=""/>					<img decoding="async" class="e-image-base e-default-img e-ca778cc5-3900" data-interaction-id="6f1d5fbf" id="48" src="./wp-content/uploads/2026/12/quality-wiping-crop.jpg" width="500" height="584" srcset="./wp-content/uploads/2026/12/quality-wiping-crop.jpg 500w, ./wp-content/uploads/2026/12/quality-wiping-crop-257x300.jpg 257w" alt=""/>		
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-bcd41461-c82e" data-interaction-id="e6280e5a" id="10" src="./wp-content/uploads/2026/12/quality-mopping.jpg" width="450" height="305" srcset="./wp-content/uploads/2026/12/quality-mopping.jpg 450w, ./wp-content/uploads/2026/12/quality-mopping-300x203.jpg 300w" alt=""/>					<img loading="lazy" decoding="async" class="e-image-base e-default-img e-ca778cc5-3900" data-interaction-id="6f1d5fbf" id="48" src="./wp-content/uploads/2026/12/quality-wiping-crop.jpg" width="500" height="584" srcset="./wp-content/uploads/2026/12/quality-wiping-crop.jpg 500w, ./wp-content/uploads/2026/12/quality-wiping-crop-257x300.jpg 257w" alt=""/>		
 </div>
 
 </div>
@@ -357,7 +401,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <div class="elementor-element elementor-element-210272cf e-con e-atomic-element e-flexbox-base e-default-div e-d443970f-b3df " data-id="210272cf" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="210272cf">
     <div class="elementor-element elementor-element-a5dd4741 e-con e-atomic-element e-flexbox-base e-default-div pc-card e-51b52d05-1b89 " data-id="a5dd4741" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="a5dd4741">
     <div class="elementor-element elementor-element-7e3400c4 e-con e-atomic-element e-div-block-base e-default-div e-725238b4-20da " data-id="7e3400c4" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="7e3400c4">
-    			<img decoding="async" class="e-image-base e-default-img e-386de58-a72d" data-interaction-id="6d0fec9e" id="12" src="./wp-content/uploads/2026/12/team-1.png" width="270" height="270" srcset="./wp-content/uploads/2026/12/team-1.png 270w, ./wp-content/uploads/2026/12/team-1-150x150.png 150w" alt=""/>		
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-386de58-a72d" data-interaction-id="6d0fec9e" id="12" src="./wp-content/uploads/2026/12/team-1.png" width="270" height="270" srcset="./wp-content/uploads/2026/12/team-1.png 270w, ./wp-content/uploads/2026/12/team-1-150x150.png 150w" alt=""/>		
 </div>
 <div class="elementor-element elementor-element-96795a86 e-con e-atomic-element e-flexbox-base e-default-div e-7e8b22d0-75c2 " data-id="96795a86" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="96795a86">
     			<h3 data-interaction-id="1d164da3" class="pc-card-title e-1bc06bee-52e3 e-heading-base e-default-h3">Erick Reynolds</h3>
@@ -388,7 +432,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </div>
 <div class="elementor-element elementor-element-88cdbffa e-con e-atomic-element e-flexbox-base e-default-div pc-card e-e89cc1b2-1cb2 " data-id="88cdbffa" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="88cdbffa">
     <div class="elementor-element elementor-element-9a565891 e-con e-atomic-element e-div-block-base e-default-div e-2da82028-db84 " data-id="9a565891" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="9a565891">
-    			<img decoding="async" class="e-image-base e-default-img e-f8ba532-381f" data-interaction-id="7faf101f" id="13" src="./wp-content/uploads/2026/12/team-2.png" width="469" height="313" srcset="./wp-content/uploads/2026/12/team-2.png 469w, ./wp-content/uploads/2026/12/team-2-300x200.png 300w" alt=""/>		
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-f8ba532-381f" data-interaction-id="7faf101f" id="13" src="./wp-content/uploads/2026/12/team-2.png" width="469" height="313" srcset="./wp-content/uploads/2026/12/team-2.png 469w, ./wp-content/uploads/2026/12/team-2-300x200.png 300w" alt=""/>		
 </div>
 <div class="elementor-element elementor-element-dd140854 e-con e-atomic-element e-flexbox-base e-default-div e-9abf2374-ef3f " data-id="dd140854" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="dd140854">
     			<h3 data-interaction-id="f6bdfc8b" class="pc-card-title e-15c8656c-2c81 e-heading-base e-default-h3">Erick Reynolds</h3>
@@ -419,7 +463,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </div>
 <div class="elementor-element elementor-element-e4deaf4d e-con e-atomic-element e-flexbox-base e-default-div pc-card e-f96c3101-e5fd " data-id="e4deaf4d" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="e4deaf4d">
     <div class="elementor-element elementor-element-b965f3c6 e-con e-atomic-element e-div-block-base e-default-div e-670a1362-4c7b " data-id="b965f3c6" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="b965f3c6">
-    			<img decoding="async" class="e-image-base e-default-img e-24e34036-d66b" data-interaction-id="c3a66f38" id="14" src="./wp-content/uploads/2026/12/team-3.jpg" width="342" height="512" srcset="./wp-content/uploads/2026/12/team-3.jpg 342w, ./wp-content/uploads/2026/12/team-3-200x300.jpg 200w" alt=""/>		
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-24e34036-d66b" data-interaction-id="c3a66f38" id="14" src="./wp-content/uploads/2026/12/team-3.jpg" width="342" height="512" srcset="./wp-content/uploads/2026/12/team-3.jpg 342w, ./wp-content/uploads/2026/12/team-3-200x300.jpg 200w" alt=""/>		
 </div>
 <div class="elementor-element elementor-element-a7a45d8 e-con e-atomic-element e-flexbox-base e-default-div e-7e2c9b03-9919 " data-id="a7a45d8" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="a7a45d8">
     			<h3 data-interaction-id="26200eed" class="pc-card-title e-10c03d80-35bc e-heading-base e-default-h3">Erick Reynolds</h3>
@@ -457,7 +501,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <div class="elementor-element elementor-element-a678da47 e-con e-atomic-element e-div-block-base e-default-div pc-section " data-id="a678da47" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="a678da47" id="about">
     <div class="elementor-element elementor-element-f582d860 e-con e-atomic-element e-flexbox-base e-default-div e-e7821ac8-aa73 " data-id="f582d860" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="f582d860">
     <div class="elementor-element elementor-element-1b1d14d6 e-con e-atomic-element e-div-block-base e-default-div e-dc18a425-66dd " data-id="1b1d14d6" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="1b1d14d6">
-    			<img decoding="async" class="e-image-base e-default-img e-c0706c2e-5462" data-interaction-id="c9043d2f" id="15" src="./wp-content/uploads/2026/12/welcome-team.jpg" width="450" height="312" srcset="./wp-content/uploads/2026/12/welcome-team.jpg 450w, ./wp-content/uploads/2026/12/welcome-team-300x208.jpg 300w" alt=""/>					<img decoding="async" class="e-image-base e-default-img e-4bf0299c-b434" data-interaction-id="1757120a" id="16" src="./wp-content/uploads/2026/12/welcome-gloves.jpg" width="313" height="209" srcset="./wp-content/uploads/2026/12/welcome-gloves.jpg 313w, ./wp-content/uploads/2026/12/welcome-gloves-300x200.jpg 300w" alt=""/>		
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-c0706c2e-5462" data-interaction-id="c9043d2f" id="15" src="./wp-content/uploads/2026/12/welcome-team.jpg" width="450" height="312" srcset="./wp-content/uploads/2026/12/welcome-team.jpg 450w, ./wp-content/uploads/2026/12/welcome-team-300x208.jpg 300w" alt=""/>					<img loading="lazy" decoding="async" class="e-image-base e-default-img e-4bf0299c-b434" data-interaction-id="1757120a" id="16" src="./wp-content/uploads/2026/12/welcome-gloves.jpg" width="313" height="209" srcset="./wp-content/uploads/2026/12/welcome-gloves.jpg 313w, ./wp-content/uploads/2026/12/welcome-gloves-300x200.jpg 300w" alt=""/>		
 </div>
 <div class="elementor-element elementor-element-314777ba e-con e-atomic-element e-flexbox-base e-default-div e-9e0b7521-41f9 " data-id="314777ba" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="314777ba">
     			<p class="pc-eyebrow e-paragraph-base e-default-p" data-interaction-id="ab771962">About us</p>
@@ -513,7 +557,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </div>
 <div class="elementor-element elementor-element-5ef9ce5 e-con e-atomic-element e-div-block-base e-default-div pc-section e-14cd0b25-bade " data-id="5ef9ce5" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="5ef9ce5" id="pricing">
     <div class="elementor-element elementor-element-c1dcc7d3 e-con e-atomic-element e-div-block-base e-default-div e-d91ce91b-1db2 " data-id="c1dcc7d3" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="c1dcc7d3">
-    			<img decoding="async" class="e-image-base e-default-img e-b743bfb7-f35c" data-interaction-id="d2c3fd9f" id="201" src="./wp-content/uploads/2026/12/pricing-bg.webp" width="1920" height="1279" srcset="./wp-content/uploads/2026/12/pricing-bg.webp 1920w, ./wp-content/uploads/2026/12/pricing-bg-300x200.webp 300w, ./wp-content/uploads/2026/12/pricing-bg-1024x682.webp 1024w, ./wp-content/uploads/2026/12/pricing-bg-768x512.webp 768w, ./wp-content/uploads/2026/12/pricing-bg-1536x1023.webp 1536w" alt=""/>		
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-b743bfb7-f35c" data-interaction-id="d2c3fd9f" id="201" src="./wp-content/uploads/2026/12/pricing-bg.webp" width="1920" height="1279" srcset="./wp-content/uploads/2026/12/pricing-bg.webp 1920w, ./wp-content/uploads/2026/12/pricing-bg-300x200.webp 300w, ./wp-content/uploads/2026/12/pricing-bg-1024x682.webp 1024w, ./wp-content/uploads/2026/12/pricing-bg-768x512.webp 768w, ./wp-content/uploads/2026/12/pricing-bg-1536x1023.webp 1536w" alt=""/>		
 </div>
 <div class="elementor-element elementor-element-fe24c840 e-con e-atomic-element e-flexbox-base e-default-div pc-container e-7d28c6df-548c " data-id="fe24c840" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="fe24c840">
     <div class="elementor-element elementor-element-9d3b3cb5 e-con e-atomic-element e-flexbox-base e-default-div e-1f2eadd-1c06 " data-id="9d3b3cb5" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="9d3b3cb5">
@@ -929,7 +973,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </div>
 <div class="elementor-element elementor-element-e82f9896 e-con e-atomic-element e-flexbox-base e-default-div e-cd00f72d-a13d " data-id="e82f9896" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="e82f9896" id="pc-testimonials-track">
     <div class="elementor-element elementor-element-482abf19 e-con e-atomic-element e-flexbox-base e-default-div e-25a1e713-7f32 " data-id="482abf19" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="482abf19">
-    			<img decoding="async" class="e-image-base e-default-img e-a4302e85-7a67" data-interaction-id="ddbcf0f0" id="18" src="./wp-content/uploads/2026/12/testimonial-robert.jpg" width="512" height="342" srcset="./wp-content/uploads/2026/12/testimonial-robert.jpg 512w, ./wp-content/uploads/2026/12/testimonial-robert-300x200.jpg 300w" alt=""/>		<div class="elementor-element elementor-element-1452e51f e-con e-atomic-element e-flexbox-base e-default-div e-7320eebc-e352 " data-id="1452e51f" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="1452e51f">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-a4302e85-7a67" data-interaction-id="ddbcf0f0" id="18" src="./wp-content/uploads/2026/12/testimonial-robert.jpg" width="512" height="342" srcset="./wp-content/uploads/2026/12/testimonial-robert.jpg 512w, ./wp-content/uploads/2026/12/testimonial-robert-300x200.jpg 300w" alt=""/>		<div class="elementor-element elementor-element-1452e51f e-con e-atomic-element e-flexbox-base e-default-div e-7320eebc-e352 " data-id="1452e51f" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="1452e51f">
     			<h3 data-interaction-id="f1cd6a0c" class="pc-card-title e-5fbc6ce2-4cd1 e-heading-base e-default-h3">Robert Fox</h3>
 					<p class="pc-body e-5cc8fcdd-6dc3 e-paragraph-base e-default-p" data-interaction-id="fcf832bb">Business Man</p>
 					<p class="e-c11a58b7-edd7 e-paragraph-base e-default-p" data-interaction-id="c21ec8c2">★★★★★</p>
@@ -943,7 +987,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 </div>
 <div class="elementor-element elementor-element-15475e1b e-con e-atomic-element e-flexbox-base e-default-div e-7032665c-4f09 " data-id="15475e1b" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="15475e1b">
-    			<img decoding="async" class="e-image-base e-default-img e-95375529-2cf9" data-interaction-id="72eabfea" id="100" src="./wp-content/uploads/2026/12/testimonial-jenny2.jpg" width="400" height="500" srcset="./wp-content/uploads/2026/12/testimonial-jenny2.jpg 400w, ./wp-content/uploads/2026/12/testimonial-jenny2-240x300.jpg 240w" alt=""/>		<div class="elementor-element elementor-element-f8dd45e8 e-con e-atomic-element e-flexbox-base e-default-div e-9f71f073-ed4f " data-id="f8dd45e8" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="f8dd45e8">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-95375529-2cf9" data-interaction-id="72eabfea" id="100" src="./wp-content/uploads/2026/12/testimonial-jenny2.jpg" width="400" height="500" srcset="./wp-content/uploads/2026/12/testimonial-jenny2.jpg 400w, ./wp-content/uploads/2026/12/testimonial-jenny2-240x300.jpg 240w" alt=""/>		<div class="elementor-element elementor-element-f8dd45e8 e-con e-atomic-element e-flexbox-base e-default-div e-9f71f073-ed4f " data-id="f8dd45e8" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="f8dd45e8">
     			<h3 data-interaction-id="9f2c157a" class="pc-card-title e-77aada74-1e9a e-heading-base e-default-h3">Jenny Wilson</h3>
 					<p class="pc-body e-dbdd2247-e1ac e-paragraph-base e-default-p" data-interaction-id="564c9602">Homeowner</p>
 					<p class="e-eb24f08f-3e5d e-paragraph-base e-default-p" data-interaction-id="941aab89">★★★★★</p>
@@ -957,7 +1001,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 </div>
 <div class="elementor-element elementor-element-35a47c3d e-con e-atomic-element e-flexbox-base e-default-div e-32f74c07-dc2a " data-id="35a47c3d" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="35a47c3d">
-    			<img decoding="async" class="e-image-base e-default-img e-ca53f7df-99ef" data-interaction-id="406ffab3" id="66" src="./wp-content/uploads/2026/12/testimonial-kristin.jpg" width="400" height="500" srcset="./wp-content/uploads/2026/12/testimonial-kristin.jpg 400w, ./wp-content/uploads/2026/12/testimonial-kristin-240x300.jpg 240w" alt=""/>		<div class="elementor-element elementor-element-56bb4709 e-con e-atomic-element e-flexbox-base e-default-div e-e6b0eba1-7f11 " data-id="56bb4709" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="56bb4709">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-ca53f7df-99ef" data-interaction-id="406ffab3" id="66" src="./wp-content/uploads/2026/12/testimonial-kristin.jpg" width="400" height="500" srcset="./wp-content/uploads/2026/12/testimonial-kristin.jpg 400w, ./wp-content/uploads/2026/12/testimonial-kristin-240x300.jpg 240w" alt=""/>		<div class="elementor-element elementor-element-56bb4709 e-con e-atomic-element e-flexbox-base e-default-div e-e6b0eba1-7f11 " data-id="56bb4709" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="56bb4709">
     			<h3 data-interaction-id="132d6474" class="pc-card-title e-35f149c7-5a78 e-heading-base e-default-h3">Kristin Watson</h3>
 					<p class="pc-body e-b82d17c7-394e e-paragraph-base e-default-p" data-interaction-id="4c71f8e0">Café Owner</p>
 					<p class="e-4d26e3f8-de95 e-paragraph-base e-default-p" data-interaction-id="a89d5da">★★★★★</p>
@@ -992,7 +1036,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </div>
 <div class="elementor-element elementor-element-74349903 e-con e-atomic-element e-flexbox-base e-default-div e-6d4bebba-6378 " data-id="74349903" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="74349903">
     <div class="elementor-element elementor-element-781379e9 e-con e-atomic-element e-flexbox-base e-default-div pc-card e-c04ea23f-80dc " data-id="781379e9" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="781379e9">
-    			<img decoding="async" class="e-image-base e-default-img e-1dbf335f-d111" data-interaction-id="7e346d20" id="19" src="./wp-content/uploads/2026/12/blog-eco.jpg" width="1024" height="683" srcset="./wp-content/uploads/2026/12/blog-eco.jpg 1024w, ./wp-content/uploads/2026/12/blog-eco-300x200.jpg 300w, ./wp-content/uploads/2026/12/blog-eco-768x512.jpg 768w" alt=""/>		<div class="elementor-element elementor-element-15c69676 e-con e-atomic-element e-flexbox-base e-default-div e-7fb19525-4e83 " data-id="15c69676" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="15c69676">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-1dbf335f-d111" data-interaction-id="7e346d20" id="19" src="./wp-content/uploads/2026/12/blog-eco.jpg" width="1024" height="683" srcset="./wp-content/uploads/2026/12/blog-eco.jpg 1024w, ./wp-content/uploads/2026/12/blog-eco-300x200.jpg 300w, ./wp-content/uploads/2026/12/blog-eco-768x512.jpg 768w" alt=""/>		<div class="elementor-element elementor-element-15c69676 e-con e-atomic-element e-flexbox-base e-default-div e-7fb19525-4e83 " data-id="15c69676" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="15c69676">
     			<p class="pc-body e-8832447a-4813 e-paragraph-base e-default-p" data-interaction-id="4cade6f9">John Helton · Jan 6, 2025</p>
 					<h3 data-interaction-id="5134aac9" class="pc-card-title e-922778b4-1db8 e-heading-base e-default-h3"><a href="./eco-friendly-cleaning/" target="_self" class="e-heading-link-base e-default-a">
 		Eco-Friendly Cleaning: How We Keep Your Home Green
@@ -1006,7 +1050,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 </div>
 <div class="elementor-element elementor-element-b5df94ec e-con e-atomic-element e-flexbox-base e-default-div pc-card e-d3265888-3ca2 " data-id="b5df94ec" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="b5df94ec">
-    			<img decoding="async" class="e-image-base e-default-img e-bf66c38e-f027" data-interaction-id="7a2f0321" id="20" src="./wp-content/uploads/2026/12/blog-maintain.jpg" width="512" height="341" srcset="./wp-content/uploads/2026/12/blog-maintain.jpg 512w, ./wp-content/uploads/2026/12/blog-maintain-300x200.jpg 300w" alt=""/>		<div class="elementor-element elementor-element-38b8c006 e-con e-atomic-element e-flexbox-base e-default-div e-5ee4b7e9-ebc8 " data-id="38b8c006" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="38b8c006">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-bf66c38e-f027" data-interaction-id="7a2f0321" id="20" src="./wp-content/uploads/2026/12/blog-maintain.jpg" width="512" height="341" srcset="./wp-content/uploads/2026/12/blog-maintain.jpg 512w, ./wp-content/uploads/2026/12/blog-maintain-300x200.jpg 300w" alt=""/>		<div class="elementor-element elementor-element-38b8c006 e-con e-atomic-element e-flexbox-base e-default-div e-5ee4b7e9-ebc8 " data-id="38b8c006" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="38b8c006">
     			<p class="pc-body e-8f81170b-d97c e-paragraph-base e-default-p" data-interaction-id="d0c66c4a">John Helton · Jan 6, 2025</p>
 					<h3 data-interaction-id="ae5559fd" class="pc-card-title e-60a2b672-eb56 e-heading-base e-default-h3"><a href="./maintain-clean-home/" target="_self" class="e-heading-link-base e-default-a">
 		How to Maintain a Clean Home Between Professional Visits
@@ -1020,7 +1064,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 </div>
 <div class="elementor-element elementor-element-25ada6ae e-con e-atomic-element e-flexbox-base e-default-div pc-card e-624b8fd5-b770 " data-id="25ada6ae" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="25ada6ae">
-    			<img decoding="async" class="e-image-base e-default-img e-136e42ac-68e5" data-interaction-id="d9f65e2e" id="21" src="./wp-content/uploads/2026/12/blog-benefits.jpg" width="1500" height="960" srcset="./wp-content/uploads/2026/12/blog-benefits.jpg 1500w, ./wp-content/uploads/2026/12/blog-benefits-300x192.jpg 300w, ./wp-content/uploads/2026/12/blog-benefits-1024x655.jpg 1024w, ./wp-content/uploads/2026/12/blog-benefits-768x492.jpg 768w" alt=""/>		<div class="elementor-element elementor-element-d9cf9bd8 e-con e-atomic-element e-flexbox-base e-default-div e-22fef4be-2031 " data-id="d9cf9bd8" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="d9cf9bd8">
+    			<img loading="lazy" decoding="async" class="e-image-base e-default-img e-136e42ac-68e5" data-interaction-id="d9f65e2e" id="21" src="./wp-content/uploads/2026/12/blog-benefits.jpg" width="1500" height="960" srcset="./wp-content/uploads/2026/12/blog-benefits.jpg 1500w, ./wp-content/uploads/2026/12/blog-benefits-300x192.jpg 300w, ./wp-content/uploads/2026/12/blog-benefits-1024x655.jpg 1024w, ./wp-content/uploads/2026/12/blog-benefits-768x492.jpg 768w" alt=""/>		<div class="elementor-element elementor-element-d9cf9bd8 e-con e-atomic-element e-flexbox-base e-default-div e-22fef4be-2031 " data-id="d9cf9bd8" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="d9cf9bd8">
     			<p class="pc-body e-a2df53eb-5aea e-paragraph-base e-default-p" data-interaction-id="146856df">John Helton · Jan 6, 2025</p>
 					<h3 data-interaction-id="5d3e89a" class="pc-card-title e-808284ca-e2ab e-heading-base e-default-h3"><a href="./benefits-regular-cleaning/" target="_self" class="e-heading-link-base e-default-a">
 		The Benefits of Regular Professional Cleaning

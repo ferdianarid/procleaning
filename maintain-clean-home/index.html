@@ -5,7 +5,50 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>How to Maintain a Clean Home Between Professional Visits &#8211; ProCleaning</title>
 <meta name='robots' content='max-image-preview:large' />
-<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<style id="pc-loader-css">
+.pc-loader{display:none}
+.pc-loading .pc-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff;transition:opacity .25s ease}
+.pc-loading.pc-loaded .pc-loader{opacity:0;pointer-events:none}
+.pc-loader svg{width:64px;height:64px;fill:#3BB465;transform-origin:85% 10%;animation:pc-sweep .9s ease-in-out infinite alternate}
+.pc-loader span{position:relative;width:120px;height:4px;border-radius:4px;background:#E3EFE7;overflow:hidden}
+.pc-loader span::after{content:"";position:absolute;inset:0;width:45%;border-radius:4px;background:#195E3F;animation:pc-floor .9s ease-in-out infinite alternate}
+@keyframes pc-sweep{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
+@keyframes pc-floor{from{transform:translateX(0)}to{transform:translateX(122%)}}
+@media (prefers-reduced-motion:reduce){.pc-loader svg,.pc-loader span::after{animation:none}.pc-loader{transition:none}}
+@media print{.pc-loading .pc-loader{display:none}}
+</style>
+<script id="pc-loader-js">
+(function () {
+	var page = document.documentElement, shown = performance.now(), closed = false;
+	page.classList.add('pc-loading');
+	requestAnimationFrame(function () { shown = performance.now(); });
+	function close() {
+		if (closed) return;
+		closed = true;
+		page.classList.add('pc-loaded');
+		setTimeout(function () { page.classList.remove('pc-loading', 'pc-loaded'); }, 300);
+	}
+	setTimeout(function () {
+		if (document.readyState !== 'loading') close();
+		else document.addEventListener('readystatechange', close);
+	}, 4000);
+	document.addEventListener('DOMContentLoaded', function () {
+		var waits = [].filter.call(document.images, function (img) {
+			var box = img.getBoundingClientRect();
+			return !img.complete && box.width && box.top < innerHeight && box.bottom > 0 && box.left < innerWidth && box.right > 0;
+		}).concat([].filter.call(document.querySelectorAll('link[rel="stylesheet"]'), function (link) {
+			return !link.sheet && matchMedia(link.media || 'all').matches;
+		})).map(function (item) {
+			return new Promise(function (done) { item.addEventListener('load', done); item.addEventListener('error', done); });
+		});
+		if (document.fonts) waits.push(document.fonts.ready);
+		Promise.all(waits).then(function () {
+			setTimeout(close, Math.max(0, 350 - (performance.now() - shown)));
+		});
+	});
+})();
+</script>
+	<link rel='dns-prefetch' href='//fonts.googleapis.com' />
 <link rel="icon" href="../wp-content/mu-plugins/procleaning/icon.svg" type="image/svg+xml">
 <link rel="icon" href="../wp-content/mu-plugins/procleaning/icon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../wp-content/mu-plugins/procleaning/icon-180.png">
@@ -20,6 +63,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="wp-singular post-template-default single single-post postid-68 single-format-standard wp-embed-responsive wp-theme-hello-elementor pc-blog-single hello-elementor-default elementor-mcp elementor-default elementor-kit-5">
+<div class="pc-loader" aria-hidden="true"><svg viewBox="0 0 576 512"><path d="M566.6 54.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192-34.7-34.7c-4.2-4.2-10-6.6-16-6.6-12.5 0-22.6 10.1-22.6 22.6l0 29.1 108.3 108.3 29.1 0c12.5 0 22.6-10.1 22.6-22.6 0-6-2.4-11.8-6.6-16l-34.7-34.7 192-192zM341.1 353.4L222.6 234.9c-42.7-3.7-85.2 11.7-115.8 42.3l-8 8c-22.3 22.3-34.8 52.5-34.8 84 0 6.8 7.1 11.2 13.2 8.2l51.1-25.5c5-2.5 9.5 4.1 5.4 7.9L7.3 473.4C2.7 477.6 0 483.6 0 489.9 0 502.1 9.9 512 22.1 512l173.3 0c38.8 0 75.9-15.4 103.4-42.8 30.6-30.6 45.9-73.1 42.3-115.8z"/></svg><span></span></div>
 <style id="wp-img-auto-sizes-contain-inline-css">
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
@@ -74,9 +120,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					}
 				}
 			</style>
-			</head>
-<body class="wp-singular post-template-default single single-post postid-68 single-format-standard wp-embed-responsive wp-theme-hello-elementor pc-blog-single hello-elementor-default elementor-mcp elementor-default elementor-kit-5">
-<div class="pc-site-header"><style></style>		<div data-elementor-type="container" data-elementor-id="127" class="elementor elementor-127">
+			<div class="pc-site-header"><style></style>		<div data-elementor-type="container" data-elementor-id="127" class="elementor elementor-127">
 				<div class="elementor-element elementor-element-df97a62f e-con e-atomic-element e-div-block-base e-default-div e-e4095f80-6fd2 " data-id="df97a62f" data-element_type="e-div-block" data-e-type="e-div-block" data-interaction-id="df97a62f" id="pc-header">
     <div class="elementor-element elementor-element-4d3288f0 e-con e-atomic-element e-flexbox-base e-default-div e-11a6a6ca-b899 " data-id="4d3288f0" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="4d3288f0">
     <a class="elementor-element elementor-element-6ca021f e-con e-atomic-element e-flexbox-base e-default-a e-cbb5d9bb-a1ee " data-id="6ca021f" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="6ca021f" href="../" target="_self">
