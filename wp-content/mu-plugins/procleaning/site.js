@@ -182,6 +182,8 @@
 		var all = Array.prototype.slice.call(document.querySelectorAll(REVEAL));
 		var targets = all.filter(function (el) {
 			if (el.closest(skip)) return false;
+			// Cards in a row that scrolls sideways (team and blog on a phone) show at once.
+			for (var q = el.parentElement; q && q !== document.body; q = q.parentElement) if (/auto|scroll/.test(getComputedStyle(q).overflowX)) return false;
 			// Reveal the outermost match only (a card, not also the image inside it).
 			for (var p = el.parentElement; p; p = p.parentElement) if (all.indexOf(p) !== -1) return false;
 			var r = el.getBoundingClientRect();
